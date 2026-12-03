@@ -7,7 +7,7 @@ COPY vite.config.js ./
 COPY resources ./resources
 RUN npm run build
 
-FROM php:8.4-apache AS base
+FROM php:8.6-apache AS base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpng-dev libzip-dev unzip \
     && docker-php-ext-install gd pdo_mysql zip opcache \
